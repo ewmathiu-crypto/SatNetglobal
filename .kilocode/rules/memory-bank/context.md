@@ -17,6 +17,8 @@ The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. I
 - [x] Software landing page with hero, features, pricing
 - [x] Interactive signup modal with email form
 - [x] Working Get Started and Watch Demo buttons
+- [x] Demo page with YouTube video embed and back navigation
+- [x] Signup page with form validation and success confirmation
 
 ## Current Structure
 
@@ -90,4 +92,5 @@ export async function GET() {
 | Date | Changes |
 |------|---------|
 | Initial | Template created with base setup |
-| 2026-06-06 | Added interactive landing page with hero, features, pricing, and signup modal |
+| 2026-06-06 | Added interactive landing page with hero, features, pricing |
+| 2026-06-06 | Added signup/demo pages with navigation and video embed |
