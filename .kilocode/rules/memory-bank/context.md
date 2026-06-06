@@ -86,6 +86,7 @@ export async function GET() {
 - [ ] Add more recipes (auth, email, etc.)
 - [ ] Add example components
 - [ ] Add testing setup recipe
+- [ ] Connect signup to real backend authentication
 
 ## Session History
 

@@ -16,10 +16,10 @@ export default function SignupPage() {
     return (
       <main className="min-h-screen bg-neutral-900 text-white flex items-center justify-center">
         <div className="max-w-md w-full mx-4 text-center">
-          <h1 className="text-3xl font-bold mb-4">Account Created!</h1>
-          <p className="text-neutral-400 mb-6">Your account has been created successfully. Check your email for confirmation.</p>
+          <h1 className="text-3xl font-bold mb-4">Welcome Aboard!</h1>
+          <p className="text-neutral-400 mb-6">Your account is ready. Start exploring the app now.</p>
           <Link href="/" className="bg-white text-black px-6 py-2 rounded-lg inline-block">
-            Go to Dashboard
+            Start Using App
           </Link>
         </div>
       </main>
