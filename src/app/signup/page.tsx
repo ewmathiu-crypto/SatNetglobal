@@ -18,9 +18,9 @@ export default function SignupPage() {
         <div className="max-w-md w-full mx-4 text-center">
           <h1 className="text-3xl font-bold mb-4">Welcome Aboard!</h1>
           <p className="text-neutral-400 mb-6">Your account is ready. Start exploring the app now.</p>
-          <Link href="/" className="bg-white text-black px-6 py-2 rounded-lg inline-block">
-            Start Using App
-          </Link>
+<Link href="/dashboard" className="bg-white text-black px-6 py-2 rounded-lg inline-block">
+             Start Using App
+           </Link>
         </div>
       </main>
     );
