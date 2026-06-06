@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function Home() {
@@ -26,12 +27,9 @@ export default function Home() {
               >
                 Cancel
               </button>
-              <button
-                onClick={() => alert(`Welcome ${email}! Check your inbox.`)}
-                className="flex-1 bg-white text-black py-2 rounded-lg font-semibold"
-              >
-                Sign Up
-              </button>
+<Link href={`/signup?email=${encodeURIComponent(email)}`} className="flex-1 bg-white text-black py-2 rounded-lg font-semibold text-center inline-block">
+                 Sign Up
+               </Link>
             </div>
           </div>
         </div>
@@ -53,12 +51,12 @@ export default function Home() {
           Transform your workflow with our intuitive, powerful solution. Built for teams who demand excellence.
         </p>
         <div className="flex gap-4 justify-center">
-          <button onClick={() => setShowSignup(true)} className="bg-white text-black px-8 py-3 rounded-lg font-semibold hover:bg-neutral-200">
-            Get Started
-          </button>
-          <button onClick={() => alert("Demo video would open here")} className="border border-neutral-700 px-8 py-3 rounded-lg font-semibold hover:bg-neutral-800">
-            Watch Demo
-          </button>
+<button onClick={() => setShowSignup(true)} className="bg-white text-black px-8 py-3 rounded-lg font-semibold hover:bg-neutral-200">
+             Get Started
+           </button>
+           <Link href="/demo" className="border border-neutral-700 px-8 py-3 rounded-lg font-semibold hover:bg-neutral-800 inline-block text-center">
+             Watch Demo
+           </Link>
         </div>
       </section>
 

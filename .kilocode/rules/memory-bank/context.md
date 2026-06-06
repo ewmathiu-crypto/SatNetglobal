@@ -21,8 +21,10 @@ The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. I
 ## Current Structure
 
 | File/Directory | Purpose | Status |
-|----------------|---------|--------|
+|-----------------|---------|--------|
 | `src/app/page.tsx` | Home page | ✅ Ready |
+| `src/app/signup/page.tsx` | Signup page | ✅ Ready |
+| `src/app/demo/page.tsx` | Demo page | ✅ Ready |
 | `src/app/layout.tsx` | Root layout | ✅ Ready |
 | `src/app/globals.css` | Global styles | ✅ Ready |
 | `.kilocode/` | AI context & recipes | ✅ Ready |
