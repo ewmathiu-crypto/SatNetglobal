@@ -5,6 +5,13 @@ import { useState } from "react";
 export default function ProfilePage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
+  };
 
   return (
     <main className="min-h-screen bg-neutral-900 text-white flex">
@@ -45,7 +52,9 @@ export default function ProfilePage() {
               className="w-full px-4 py-2 rounded-lg bg-neutral-800 text-white"
             />
           </div>
-          <button className="bg-white text-black px-6 py-2 rounded-lg font-semibold">Save Changes</button>
+          <button onClick={handleSave} className="bg-white text-black px-6 py-2 rounded-lg font-semibold hover:bg-neutral-200">
+            {saved ? "Saved!" : "Save Changes"}
+          </button>
         </div>
       </div>
     </main>

@@ -22,8 +22,17 @@ export default function AnalyticsPage() {
           <Link href="/" className="text-neutral-400 hover:text-white">Sign Out</Link>
         </div>
 
+        <div className="grid md:grid-cols-3 gap-6 mb-6">
+          <StatCard title="Active Users" value="12" change="+12%" />
+          <StatCard title="Projects" value="5" change="+5%" />
+          <StatCard title="Tasks Completed" value="48" change="+24%" />
+        </div>
+
         <div className="bg-neutral-800 p-6 rounded-lg">
-          <p className="text-neutral-400">Upgrade to Pro for advanced analytics and insights.</p>
+          <h3 className="text-xl font-semibold mb-4">Usage Over Time</h3>
+          <div className="h-48 bg-neutral-700 rounded-lg flex items-center justify-center">
+            <p className="text-neutral-400">Chart placeholder</p>
+          </div>
         </div>
       </div>
     </main>
@@ -36,5 +45,15 @@ function NavItem({ href, icon, children }: { href: string; icon: string; childre
       <span>{icon}</span>
       <span>{children}</span>
     </Link>
+  );
+}
+
+function StatCard({ title, value, change }: { title: string; value: string; change: string }) {
+  return (
+    <div className="bg-neutral-800 p-6 rounded-lg">
+      <div className="text-2xl font-bold">{value}</div>
+      <div className="text-neutral-400">{title}</div>
+      <div className="text-green-400 text-sm mt-2">{change}</div>
+    </div>
   );
 }

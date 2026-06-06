@@ -1,6 +1,18 @@
+"use client";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function IntegrationsPage() {
+  const [connections, setConnections] = useState({
+    Slack: false,
+    GitHub: false,
+    "Google Drive": false
+  });
+
+  const toggleConnection = (name: keyof typeof connections) => {
+    setConnections(prev => ({ ...prev, [name]: !prev[name] }));
+  };
+
   return (
     <main className="min-h-screen bg-neutral-900 text-white flex">
       <aside className="w-64 border-r border-neutral-800 p-6">
@@ -23,9 +35,9 @@ export default function IntegrationsPage() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
-          <IntegrationCard name="Slack" icon="💬" connected={false} />
-          <IntegrationCard name="GitHub" icon="🐙" connected={false} />
-          <IntegrationCard name="Google Drive" icon="📊" connected={false} />
+          <IntegrationCard name="Slack" icon="💬" connected={connections.Slack} onToggle={() => toggleConnection("Slack")} />
+          <IntegrationCard name="GitHub" icon="🐙" connected={connections.GitHub} onToggle={() => toggleConnection("GitHub")} />
+          <IntegrationCard name="Google Drive" icon="📊" connected={connections["Google Drive"]} onToggle={() => toggleConnection("Google Drive")} />
         </div>
       </div>
     </main>
@@ -41,14 +53,19 @@ function NavItem({ href, icon, children }: { href: string; icon: string; childre
   );
 }
 
-function IntegrationCard({ name, icon, connected }: { name: string; icon: string; connected: boolean }) {
+function IntegrationCard({ name, icon, connected, onToggle }: { 
+  name: string; 
+  icon: string; 
+  connected: boolean;
+  onToggle: () => void;
+}) {
   return (
     <div className="bg-neutral-800 p-6 rounded-lg flex justify-between items-center">
       <div className="flex items-center gap-3">
         <span className="text-2xl">{icon}</span>
         <span className="font-semibold">{name}</span>
       </div>
-      <button className={`px-4 py-1 rounded-lg text-sm ${connected ? 'bg-neutral-700' : 'bg-white text-black'}`}>
+      <button onClick={onToggle} className={`px-4 py-1 rounded-lg text-sm ${connected ? 'bg-green-600 text-white' : 'bg-white text-black hover:bg-neutral-200'}`}>
         {connected ? 'Connected' : 'Connect'}
       </button>
     </div>
